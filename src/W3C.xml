@@ -7,7 +7,7 @@
          <crossRef>https://opensource.org/license/W3C</crossRef>
       </crossRefs>
       <standardLicenseHeader>
-         <copyrightText>Copyright (C) <alt match=".+" name="year">[$date-of-software]</alt> World Wide Web Consortium,
+         <copyrightText>Copyright (C) [$date-of-software] World Wide Web Consortium,
     (Massachusetts Institute of Technology, European Research Consortium for Informatics and Mathematics, Keio
     University). All Rights Reserved.</copyrightText>
          <p>This work is distributed under the W3C® Software License in the hope that it will be useful, but WITHOUT ANY

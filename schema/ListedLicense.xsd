@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:tns="http://www.spdx.org/license" targetNamespace="http://www.spdx.org/license" elementFormDefault="qualified" version="1.0.0">
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:tns="http://www.spdx.org/license" targetNamespace="http://www.spdx.org/license" elementFormDefault="qualified" version="1.1.0">
 	<annotation>
 		<documentation xml:lang="en">
 			<xhtml:h1>SPDX License List XML Schema</xhtml:h1>
@@ -451,6 +451,25 @@
 	<complexType name="formattedAltStandardLicenseHeaderTextType" mixed="true">
 		<group ref="tns:formattedAltStandardLicenseHeaderTextGroup" minOccurs="0" maxOccurs="unbounded"/>
 	</complexType>
+	<complexType name="formattedNoAltParagraphType" mixed="true">
+		<group ref="tns:formattedNoAltParagraphGroup" minOccurs="0" maxOccurs="unbounded"/>
+	</complexType>
+	<complexType name="formattedNoAltTextType" mixed="true">
+		<group ref="tns:formattedNoAltTextGroup" minOccurs="0" maxOccurs="unbounded"/>
+	</complexType>
+	<complexType name="optionalNoAltParagraphType" mixed="true">
+		<group ref="tns:formattedNoAltParagraphGroup" minOccurs="0" maxOccurs="unbounded"/>
+		<attribute name="spacing" type="string" default="before"/>
+	</complexType>
+	<complexType name="optionalNoAltType" mixed="true">
+		<group ref="tns:formattedNoAltTextGroup" minOccurs="0" maxOccurs="unbounded"/>
+		<attribute name="spacing" type="string" default="before"/>
+	</complexType>
+	<complexType name="listNoAltType">
+		<sequence>
+			<element name="item" type="tns:formattedNoAltTextType" minOccurs="1" maxOccurs="unbounded"/>
+		</sequence>
+	</complexType>
 	<group name="formattedFixedParagraphGroup">
 		<annotation>
 			<documentation xml:lang="en">
@@ -500,7 +519,7 @@
 			<element name="alt" type="tns:altParagraphType" minOccurs="0" maxOccurs="unbounded"/>
 			<element name="br" type="tns:emptyType" minOccurs="0" maxOccurs="unbounded"/>
 			<element name="titleText" type="tns:formattedAltParagraphType" minOccurs="0" maxOccurs="1"/>
-			<element name="copyrightText" type="tns:formattedAltParagraphType" minOccurs="0" maxOccurs="1"/>
+			<element name="copyrightText" type="tns:formattedNoAltParagraphType" minOccurs="0" maxOccurs="1"/>
 		</choice>
 	</group>
 	<group name="formattedAltTextGroup">
@@ -519,7 +538,7 @@
 			<element name="alt" type="tns:altType" minOccurs="0" maxOccurs="unbounded"/>
 			<element name="br" type="tns:emptyType" minOccurs="0" maxOccurs="unbounded"/>
 			<element name="titleText" type="tns:formattedAltTextType" minOccurs="0" maxOccurs="1"/>
-			<element name="copyrightText" type="tns:formattedAltTextType" minOccurs="0" maxOccurs="1"/>
+			<element name="copyrightText" type="tns:formattedNoAltTextType" minOccurs="0" maxOccurs="1"/>
 		</choice>
 	</group>
 	<group name="formattedAltStandardLicenseHeaderParagraphGroup">
@@ -562,7 +581,7 @@
 					</documentation>
 				</annotation>
 			</element>
-			<element name="copyrightText" type="tns:formattedAltStandardLicenseHeaderParagraphType" minOccurs="0" maxOccurs="1">
+			<element name="copyrightText" type="tns:formattedNoAltParagraphType" minOccurs="0" maxOccurs="1">
 				<annotation>
 					<documentation xml:lang="en">
 						<xhtml:p>
@@ -623,7 +642,7 @@
 					</documentation>
 				</annotation>
 			</element>
-			<element name="copyrightText" type="tns:formattedAltStandardLicenseHeaderTextType" minOccurs="0" maxOccurs="1">
+			<element name="copyrightText" type="tns:formattedNoAltTextType" minOccurs="0" maxOccurs="1">
 				<annotation>
 					<documentation xml:lang="en">
 						<xhtml:p>
@@ -641,6 +660,37 @@
 					</documentation>
 				</annotation>
 			</element>
+		</choice>
+	</group>
+	<group name="formattedNoAltParagraphGroup">
+		<annotation>
+			<documentation>
+				<xhtml:p>
+					<xhtml:code>formattedNoAltParagraphGroup</xhtml:code> is formatted text with optional portions but no variable (<xhtml:code>alt</xhtml:code>) portions and without lists.  It is used for <xhtml:code>copyrightText</xhtml:code>, which is already matched as variable text, so an <xhtml:code>alt</xhtml:code> inside it would never be used for matching.
+				</xhtml:p>
+			</documentation>
+		</annotation>
+		<choice>
+			<element name="p" type="tns:formattedNoAltParagraphType" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="bullet" type="string" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="optional" type="tns:optionalNoAltParagraphType" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="br" type="tns:emptyType" minOccurs="0" maxOccurs="unbounded"/>
+		</choice>
+	</group>
+	<group name="formattedNoAltTextGroup">
+		<annotation>
+			<documentation>
+				<xhtml:p>
+					<xhtml:code>formattedNoAltTextGroup</xhtml:code> is formatted text with optional portions but no variable (<xhtml:code>alt</xhtml:code>) portions.  See <xhtml:code>formattedNoAltParagraphGroup</xhtml:code>.
+				</xhtml:p>
+			</documentation>
+		</annotation>
+		<choice>
+			<element name="p" type="tns:formattedNoAltParagraphType" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="bullet" type="string" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="list" type="tns:listNoAltType" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="optional" type="tns:optionalNoAltType" minOccurs="0" maxOccurs="unbounded"/>
+			<element name="br" type="tns:emptyType" minOccurs="0" maxOccurs="unbounded"/>
 		</choice>
 	</group>
 </schema>
