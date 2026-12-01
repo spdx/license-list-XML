@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:tns="http://www.spdx.org/license" targetNamespace="http://www.spdx.org/license" elementFormDefault="qualified" version="1.0.0">
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:tns="http://www.spdx.org/license" targetNamespace="http://www.spdx.org/license" elementFormDefault="qualified" version="1.1.0">
 	<annotation>
 		<documentation xml:lang="en">
 			<xhtml:h1>SPDX License List XML Schema</xhtml:h1>
@@ -105,6 +105,15 @@
 				<documentation xml:lang="en">
 					<xhtml:p>
 						<xhtml:code>isOsiApproved</xhtml:code> is true if and only if the license is approved by Open Source Initiative as listed <xhtml:a href="https://opensource.org/licenses">here</xhtml:a>.
+					</xhtml:p>
+				</documentation>
+			</annotation>
+		</attribute>
+		<attribute name="isTestTextCanonical" type="boolean">
+			<annotation>
+				<documentation xml:lang="en">
+					<xhtml:p>
+						<xhtml:code>isTestTextCanonical</xhtml:code> is true if the test text for the license, <xhtml:code>test/simpleTestForGenerator/<xhtml:em>licenseId</xhtml:em>.txt</xhtml:code>, is the canonical text of the license.  The test text of such a license is published verbatim, keeping its line breaks.  If false, the published text is generated from <xhtml:code>text</xhtml:code> instead, and the plain text file is word wrapped to 80 columns.  If the attribute is absent, the license is published as if it were true, which is how every license was published before this attribute was added.  An absent attribute also shows that nobody has reviewed the choice for the license yet.
 					</xhtml:p>
 				</documentation>
 			</annotation>

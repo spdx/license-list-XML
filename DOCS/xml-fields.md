@@ -50,6 +50,11 @@ There are two additional highly encouraged attributes which are technically opti
   * Typically you'll check the currently-released version at https://github.com/spdx/license-list-XML/releases and increment the minor version by 1 for a new license. E.g., when last release is "3.24.0" you add there "3.25.0".
 * `isOsiApproved` (for licenses, not exceptions): either "true" or "false" based on whether this license has been approved by the [Open Source Initiative](https://opensource.org/licenses/alphabetical)
 
+One more optional attribute controls how the text of a license is published in the [text directory of license-list-data](https://github.com/spdx/license-list-data/tree/main/text):
+* `isTestTextCanonical` (for licenses, not exceptions): either "true" or "false" based on whether the test text file for the license in [`test/simpleTestForGenerator/`](../test/simpleTestForGenerator) is the canonical text of the license, as published by the license steward.
+  * If "true", the test text is published verbatim, keeping original text formatting including line breaks.  This is the default.
+  * If "false", the published text is generated from the XML `<text>` instead, and the plain text file is word wrapped to 80 columns.
+
 Finally, if the license ID has been deprecated, one additional attribute should be included:
 * `deprecatedVersion`: in which release version of the SPDX License List was the license first marked as deprecated, e.g. "3.24.0"
 
