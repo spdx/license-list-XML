@@ -2,6 +2,7 @@
 
 import os
 import sys
+import xml.etree.ElementTree as ET
 
 import xmlschema
 
@@ -36,6 +37,19 @@ def printInvalidReasons(invalid, spdxSchema):
         except Exception as err:
             print(f"  - {i}: {err}")
 
+def getMisplaced(paths):
+    # licenses belong in src, exceptions in src/exceptions
+    misplaced = []
+    for xf in paths:
+        isExceptionDir = xf.startswith(os.path.join("src", "exceptions", ""))
+        expected = "exception" if isExceptionDir else "license"
+        for item in ET.parse(xf).getroot():
+            found = item.tag.split("}")[-1]
+            if found != expected:
+                misplaced.append((xf, found))
+                break
+    return misplaced
+
 if __name__ == "__main__":
     spdxSchema = xmlschema.XMLSchema("schema/ListedLicense.xsd")
     paths = getAllXMLFiles("src")
@@ -50,6 +64,16 @@ if __name__ == "__main__":
         print("---------------------------")
         print("Displaying reasons for failures:")
         printInvalidReasons(invalid, spdxSchema)
+
+        # fail the build
+        sys.exit(-1)
+
+    misplaced = getMisplaced(paths)
+    if misplaced:
+        print(f"Found {len(misplaced)} files in the wrong directory:")
+        for i, found in misplaced:
+            directory = "src/exceptions" if found == "exception" else "src"
+            print(f"  - {i}: contains <{found}>, so it belongs in {directory}")
 
         # fail the build
         sys.exit(-1)
